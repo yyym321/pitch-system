@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@mipmap/pitch_system">
+
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#80000000"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="@dimen/pitch_top_bar_padding_horizontal"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="后备电源："
+            android:gravity="center_vertical"
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/pitch_top_bar_text_size" />
+
+        <TextView
+            android:id="@+id/tv_power"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="246V"
+            android:gravity="center_vertical"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/pitch_top_bar_text_size"
+            android:layout_marginEnd="@dimen/pitch_top_bar_margin_end" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="温度："
+            android:gravity="center_vertical"
+            android:textColor="#AAAAAA"
+            android:textSize="@dimen/pitch_top_bar_text_size" />
+
+        <TextView
+            android:id="@+id/tv_temp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="40 ℃"
+            android:gravity="center_vertical"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/pitch_top_bar_text_size" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tv_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="09:31:27"
+            android:gravity="center_vertical"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/pitch_top_bar_time_text_size"
+            android:fontFamily="monospace" />
+    </LinearLayout>
+
+    <!-- 右侧故障诊断面板（可滚动） -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/right_panel_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="@dimen/pitch_right_panel_margin"
+        app:layout_constraintTop_toBottomOf="@id/top_bar"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintWidth_percent="@dimen/pitch_right_panel_width_percent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/shape_background"
+            android:backgroundTint="#3AADD8E6"
+            android:orientation="vertical"
+            android:padding="@dimen/pitch_right_panel_padding">
+
+            <!-- 品牌选择下拉框 -->
+            <Spinner
+                android:id="@+id/spinner_brand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/pitch_spinner_text_size"
+                android:padding="@dimen/pitch_right_spinner_padding"
+                android:minWidth="@dimen/pitch_right_spinner_min_width"
+                android:spinnerMode="dropdown"
+                android:dropDownWidth="wrap_content"
+                android:dropDownVerticalOffset="@dimen/pitch_right_spinner_dropdown_vertical_offset"
+                android:gravity="center"
+                android:background="@drawable/spinner_background_selector" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pitch_right_space_vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/edit_text2"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/pitch_right_edit_height"
+                    android:layout_weight="2"
+                    android:background="@drawable/edit_background"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="@dimen/pitch_right_edit_padding_horizontal"
+                    android:text="6380h"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/pitch_right_edit_text_size" />
+
+                <View
+                    android:layout_width="@dimen/pitch_right_space_btn_gap"
+                    android:layout_height="0dp" />
+
+                <Button
+                    android:id="@+id/btn_search"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/pitch_right_button_height"
+                    android:layout_weight="1"
+                    android:background="#1989FA"
+                    android:text="读取"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/pitch_right_button_text_size" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pitch_right_space_small" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="成因："
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/pitch_right_section_title_text_size"
+                android:textStyle="bold"
+                android:layout_marginBottom="@dimen/pitch_right_space_after_section" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pitch_right_scroll_cause_height"
+                android:background="#20000000"
+                android:padding="@dimen/pitch_right_padding_scroll">
+
+                <TextView
+                    android:id="@+id/tv_cause"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="请先选择品牌并输入故障代码，然后点击读取"
+                    android:textColor="#CCCCCC"
+                    android:textSize="@dimen/pitch_right_section_content_text_size"
+                    android:lineSpacingMultiplier="1.2" />
+            </ScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pitch_right_space_after_section" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="解决方法："
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/pitch_right_section_title_text_size"
+                android:textStyle="bold"
+                android:layout_marginBottom="@dimen/pitch_right_space_after_section" />
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/pitch_right_scroll_solution_height"
+                android:background="#20000000"
+                android:padding="@dimen/pitch_right_padding_scroll">
+
+                <TextView
+                    android:id="@+id/tv_solution"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#CCCCCC"
+                    android:textSize="@dimen/pitch_right_section_content_text_size"
+                    android:lineSpacingMultiplier="1.2" />
+            </ScrollView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 左侧桨叶状态和控制面板（固定，不滚动） -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        app:layout_constraintTop_toBottomOf="@id/top_bar"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toLeftOf="@id/right_panel_scroll"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- 上部三桨叶卡片区域 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="@dimen/pitch_left_top_weight"
+            android:orientation="horizontal"
+            android:padding="@dimen/pitch_left_panel_padding">
+
+            <!-- 桨叶#1卡片 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/pitch_left_card_margin_end"
+                android:background="@drawable/shape_background"
+                android:backgroundTint="#3AADD8E6"
+                android:orientation="vertical"
+                android:padding="@dimen/pitch_left_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="桨叶#1"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_title_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade1_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_status_text_size" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="传感器："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_sensor_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_sensor1_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_sensor_status_text_size"
+                        android:layout_marginStart="@dimen/pitch_left_sensor_margin_start" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="bottom">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="当前角度："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade1_angle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="89"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_value_text_size"
+                        android:textStyle="bold"
+                        android:layout_marginStart="@dimen/pitch_left_angle_margin_start" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="°"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_unit_text_size" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 桨叶#2卡片 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="@dimen/pitch_left_card_margin_horizontal"
+                android:background="@drawable/shape_background"
+                android:backgroundTint="#3AADD8E6"
+                android:orientation="vertical"
+                android:padding="@dimen/pitch_left_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="桨叶#2"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_title_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade2_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_status_text_size" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="传感器："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_sensor_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_sensor2_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_sensor_status_text_size"
+                        android:layout_marginStart="@dimen/pitch_left_sensor_margin_start" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="bottom">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="当前角度："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade2_angle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="89"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_value_text_size"
+                        android:textStyle="bold"
+                        android:layout_marginStart="@dimen/pitch_left_angle_margin_start" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="°"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_unit_text_size" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 桨叶#3卡片 -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/pitch_left_card_margin_start"
+                android:background="@drawable/shape_background"
+                android:backgroundTint="#3AADD8E6"
+                android:orientation="vertical"
+                android:padding="@dimen/pitch_left_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="桨叶#3"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_title_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade3_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_status_text_size" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="传感器："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_sensor_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_sensor3_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="[● 正常]"
+                        android:textColor="#00FF88"
+                        android:textSize="@dimen/pitch_left_card_sensor_status_text_size"
+                        android:layout_marginStart="@dimen/pitch_left_sensor_margin_start" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="bottom">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="当前角度："
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_label_text_size" />
+
+                    <TextView
+                        android:id="@+id/tv_blade3_angle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="89"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_value_text_size"
+                        android:textStyle="bold"
+                        android:layout_marginStart="@dimen/pitch_left_angle_margin_start" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="°"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/pitch_left_card_angle_unit_text_size" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 安全状态面板 -->
+        <LinearLayout
+            android:id="@+id/safety_panel"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="@dimen/pitch_safety_weight"
+            android:layout_marginHorizontal="@dimen/pitch_safety_panel_margin_horizontal"
+            android:layout_marginBottom="@dimen/pitch_safety_panel_margin_bottom"
+            android:background="@drawable/shape_background"
+            android:backgroundTint="#3AADD8E6"
+            android:orientation="vertical"
+            android:padding="@dimen/pitch_safety_panel_padding">
+
+            <TextView
+                android:id="@+id/tv_safety_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="▼ 安全状态提示"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/pitch_safety_title_text_size"
+                android:textStyle="bold"
+                android:drawablePadding="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <LinearLayout
+                android:id="@+id/safety_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tv_safety_detail"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="互锁激活中，禁止多桨叶0°操作！"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/pitch_safety_detail_text_size"
+                    android:layout_marginTop="@dimen/pitch_safety_detail_margin_top"
+                    android:layout_marginStart="@dimen/pitch_safety_detail_margin_start" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- CAN 状态栏 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="@dimen/pitch_can_weight"
+            android:layout_marginHorizontal="@dimen/pitch_can_panel_margin_horizontal"
+            android:layout_marginBottom="@dimen/pitch_can_panel_margin_bottom"
+            android:background="@drawable/shape_background"
+            android:backgroundTint="#3AADD8E6"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="@dimen/pitch_can_panel_padding_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CAN："
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/pitch_can_label_text_size" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tv_can_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="● 已连接"
+                android:textColor="#00FF88"
+                android:textSize="@dimen/pitch_can_status_text_size" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

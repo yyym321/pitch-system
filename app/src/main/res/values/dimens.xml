@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="text_large">18sp</dimen>
+    <dimen name="text_medium">16sp</dimen>
+    <dimen name="text_normal">14sp</dimen>
+    <!-- ========== 变桨系统页面专用尺寸（紧凑版，整体缩小约25%） ========== -->
+    <!-- 顶部栏 -->
+    <dimen name="pitch_top_bar_padding_horizontal">12dp</dimen>
+    <dimen name="pitch_top_bar_text_size">13sp</dimen>
+    <dimen name="pitch_top_bar_time_text_size">13sp</dimen>
+    <dimen name="pitch_top_bar_margin_end">20dp</dimen>
+
+    <!-- 右侧面板 -->
+    <dimen name="pitch_right_panel_margin">8dp</dimen>
+    <dimen name="pitch_right_panel_width_percent">0.33</dimen>
+    <dimen name="pitch_right_panel_padding">12dp</dimen>
+    <dimen name="pitch_right_spinner_padding">6dp</dimen>
+    <dimen name="pitch_right_spinner_min_width">100dp</dimen>
+    <dimen name="pitch_right_spinner_dropdown_vertical_offset">2dp</dimen>
+    <dimen name="pitch_right_edit_height">32dp</dimen>
+    <dimen name="pitch_right_edit_padding_horizontal">8dp</dimen>
+    <dimen name="pitch_right_edit_text_size">12sp</dimen>
+    <dimen name="pitch_right_button_height">32dp</dimen>
+    <dimen name="pitch_right_button_text_size">12sp</dimen>
+    <dimen name="pitch_right_section_title_text_size">13sp</dimen>
+    <dimen name="pitch_right_section_content_text_size">12sp</dimen>
+    <dimen name="pitch_right_scroll_cause_height">160dp</dimen>
+    <dimen name="pitch_right_scroll_solution_height">240dp</dimen>
+    <dimen name="pitch_right_space_vertical">12dp</dimen>
+    <dimen name="pitch_right_space_small">16dp</dimen>
+    <dimen name="pitch_right_space_btn_gap">8dp</dimen>
+    <dimen name="pitch_right_space_after_section">10dp</dimen>
+    <dimen name="pitch_right_padding_scroll">6dp</dimen>
+    <!-- 右侧下拉框字体（缩小版） -->
+    <dimen name="pitch_spinner_text_size">10sp</dimen>
+
+    <!-- 左侧卡片区域 -->
+    <dimen name="pitch_left_panel_padding">6dp</dimen>
+    <dimen name="pitch_left_card_margin_end">6dp</dimen>
+    <dimen name="pitch_left_card_margin_horizontal">3dp</dimen>
+    <dimen name="pitch_left_card_margin_start">6dp</dimen>
+    <dimen name="pitch_left_card_padding">12dp</dimen>
+    <dimen name="pitch_left_card_title_text_size">13sp</dimen>
+    <dimen name="pitch_left_card_status_text_size">12sp</dimen>
+    <dimen name="pitch_left_card_sensor_label_text_size">13sp</dimen>
+    <dimen name="pitch_left_card_sensor_status_text_size">12sp</dimen>
+    <dimen name="pitch_left_card_angle_label_text_size">13sp</dimen>
+    <dimen name="pitch_left_card_angle_value_text_size">15sp</dimen>
+    <dimen name="pitch_left_card_angle_unit_text_size">15sp</dimen>
+
+    <dimen name="pitch_left_inner_space_height">0dp</dimen>
+    <dimen name="pitch_left_space_between_rows">12dp</dimen>
+    <dimen name="pitch_left_sensor_margin_start">3dp</dimen>
+    <dimen name="pitch_left_angle_margin_start">6dp</dimen>
+
+    <!-- 安全面板 -->
+    <dimen name="pitch_safety_panel_margin_horizontal">8dp</dimen>
+    <dimen name="pitch_safety_panel_margin_bottom">8dp</dimen>
+    <dimen name="pitch_safety_panel_padding">16dp</dimen>
+    <dimen name="pitch_safety_title_text_size">15sp</dimen>
+    <dimen name="pitch_safety_detail_text_size">13sp</dimen>
+    <dimen name="pitch_safety_detail_margin_top">12dp</dimen>
+    <dimen name="pitch_safety_detail_margin_start">20dp</dimen>
+
+    <!-- CAN 状态栏 -->
+    <dimen name="pitch_can_panel_margin_horizontal">8dp</dimen>
+    <dimen name="pitch_can_panel_margin_bottom">8dp</dimen>
+    <dimen name="pitch_can_panel_padding_horizontal">16dp</dimen>
+    <dimen name="pitch_can_label_text_size">13sp</dimen>
+    <dimen name="pitch_can_status_text_size">13sp</dimen>
+
+    <!-- 权重比例（保持不变） -->
+    <dimen name="pitch_left_top_weight">2.5</dimen>
+    <dimen name="pitch_safety_weight">2.2</dimen>
+    <dimen name="pitch_can_weight">0.8</dimen>
+</resources>

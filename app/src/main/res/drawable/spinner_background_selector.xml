@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <!-- 透明背景 -->
+            <item android:drawable="@android:color/transparent" />
+
+            <!-- 白色箭头图标 -->
+            <item android:drawable="@drawable/ic_arrow_drop_down"
+                android:gravity="center_vertical|right"
+                android:right="8dp"
+                android:width="24dp"
+                android:height="24dp" />
+        </layer-list>
+    </item>
+</selector>
